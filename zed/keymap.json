@@ -1,0 +1,54 @@
+// Zed keymap. Only bindings that Zed's vim mode does not already provide.
+// Leader is space. Symlink to ~/.config/zed/keymap.json
+[
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      // LSP (gd, gD, K, [d and ]d are native in Zed's vim mode)
+      "g i": "editor::GoToImplementation",
+      "g r": "editor::FindAllReferences",
+      "space l a": "editor::ToggleCodeActions",
+      "space l r": "editor::Rename",
+      "space l f": "editor::Format",
+      "space q": "diagnostics::Deploy",
+
+      // Panes
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+
+      // Buffers
+      "space x": "pane::CloseActiveItem",
+      "space space": "tab_switcher::Toggle",
+
+      // Finding things
+      "space f f": "file_finder::Toggle",
+      "space f g": "pane::DeploySearch",
+      "space e": "project_panel::ToggleFocus",
+
+      // Git (the panel handles commits, push, pull and branches)
+      "space g g": "git_panel::ToggleFocus",
+      "space g s": "git::StageAndNext",
+      "space g u": "git::UnstageAndNext"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == normal && !menu",
+    "bindings": {
+      "tab": "pane::ActivateNextItem",
+      "shift-tab": "pane::ActivatePreviousItem"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == visual && !menu",
+    "bindings": {
+      // Indent and keep the selection
+      ">": "editor::Indent",
+      "<": "editor::Outdent",
+      // Move selected lines
+      "J": "editor::MoveLineDown",
+      "K": "editor::MoveLineUp"
+    }
+  }
+]
