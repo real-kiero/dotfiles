@@ -26,6 +26,14 @@ else
     echo "  delta not installed, skipping lazygit config"
 fi
 
+echo "==> zed"
+link "$DOTFILES/zed/settings.json"            "$HOME/.config/zed/settings.json"
+link "$DOTFILES/zed/keymap.json"              "$HOME/.config/zed/keymap.json"
+# Zed on Windows reads %APPDATA%\Zed, not the WSL home
+if grep -qi microsoft /proc/version 2>/dev/null; then
+    echo "  WSL detected: for Zed on Windows, copy zed/*.json to %APPDATA%\\Zed"
+fi
+
 echo "==> nvim"
 NVIM_DIR="$HOME/.config/nvim"
 if [ -d "$NVIM_DIR/.git" ]; then
